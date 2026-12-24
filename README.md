@@ -30055,7 +30055,7 @@ Send [butterfly_and_fire_gerber.zip](PCB/butterfly_and_fire_gerber.zip) to the f
 | Setting | Value |
 |---|---|
 | Layers | 2 |
-| Size | 99.8 × 104.4 mm, with both sensor arms |
+| Size | 99.8 × 99.7 mm, with both sensor arms |
 | Thickness | 1.6 mm |
 | Colour | black, white print |
 | Finish | HASL, normal or lead-free, both are fine |

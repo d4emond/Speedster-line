@@ -1,6 +1,6 @@
 # Butterfly and Fire: connections
 
-Main board, revision 4, two layers, 99.8 × 86.4 mm. Left and right are seen from the top, with the line sensor at the front. The **square pad** of a plug is always its pin 1.
+Main board, revision 4, two layers, 99.8 × 81.7 mm without the sensor arms. Left and right are seen from the top, with the line sensor at the front. The **square pad** of a plug is always its pin 1.
 
 | Name | Meaning |
 |---|---|
