@@ -30101,7 +30101,7 @@ All parts have legs, so you can solder them by hand.
 | C1 470u 16V | 1 | Capacitor 470 µF, 16 V, 8 mm wide | long leg to the + | [C432444](https://www.lcsc.com/product-detail/C432444.html) |
 | Q1 IRF4905 | 1 | IRF4905, TO-220 | metal back to the double line | [C2564](https://www.lcsc.com/product-detail/C2564.html) |
 | Q2 IRLZ44N | 1 | IRLZ44N, TO-220 | metal back to the double line | [C38774](https://www.lcsc.com/product-detail/C38774.html) |
-| ARDUINO NANO | 2 | Socket strip, 15 pins | Nano: USB to the side marked USB | |
+| NANO | 2 | Socket strip, 15 pins | Nano: USB to the side marked USB | |
 | DRIVER | 2 | Socket strip, 8 pins | driver: pin PWMA to the square pad | |
 | All other plugs | 1 | Pin strip, 40 pins, 2.54 mm | break it into 11 + 4 + 4 + 4 + 3 + 3 + 2 + 2 + 2 + 2 | |
 
