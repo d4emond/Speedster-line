@@ -5,13 +5,12 @@ Main board, revision 4, two layers, 99.8 × 81.7 mm without the sensor arms. Lef
 | Name | Meaning |
 |---|---|
 | VM | Battery voltage after the switch, 7.4 to 8.4 V |
-| VCC | 5 V |
-| 3V | 3 V, only for the fan |
+| VCC | 5 V from the DC-DC module |
 | GND | Minus of everything |
 
 ## Power
 
-The battery current goes through the ON / OFF switch. After the switch it is called VM. VM feeds the motor driver and both DC-DC modules.
+The battery current goes through the ON / OFF switch. After the switch it is called VM. VM feeds the motor driver and the DC-DC module.
 
 **The board has no fuse and no protection against a battery that is plugged in the wrong way round.** Look at the big + and - next to the plug every time.
 
@@ -23,12 +22,10 @@ The battery current goes through the ON / OFF switch. After the switch it is cal
 | | VM | IN+ of the module |
 | | GND | GND of the module |
 | | VCC | VO+ of the module, set to 5.0 V |
-| **DC-DC 3V** | square pad, no name | nothing. This is the pin EN of the module |
-| | VM | IN+ of the module |
-| | GND | GND of the module |
-| | 3V | VO+ of the module, set to 3.0 V |
-| **FAN** | + (square pad) | 3 V |
-| | - | Q2, switched by Nano D6 |
+| **FAN** | + (square pad) | VCC |
+| | - | Q2, switched by Nano D3 |
+
+The fan motor is for 3 V. The sketch switches Q2 62,500 times a second and keeps it on for at most 63 % of the time, so the motor gets about 3 V.
 
 **ON / OFF switch:** slider to the **left is ON**, slider to the right is OFF. It switches the whole robot, motors and fan too.
 
@@ -99,15 +96,15 @@ Pin 1 is the square pad. R3 has only round pads, it fits either way round.
 |---|---|---|---|
 | SW1, ON / OFF switch | battery + | VM | nothing |
 | C1, 470 µF 16 V | + to VM | - to GND | |
-| Q2, IRLZ44N | Nano D6 | FAN - | GND |
-| R3, 10 kΩ | Nano D6 | GND | |
-| D1, 1N5819 | ring side to 3V | FAN - | |
+| Q2, IRLZ44N | Nano D3 | FAN - | GND |
+| R3, 10 kΩ | Nano D3 | GND | |
+| D1, 1N5819 | ring side to VCC | FAN - | |
 
-R3 keeps the fan off while the Nano starts. D1 protects Q2 from the fan motor.
+R3 keeps the fan off while the Nano starts. D1 lets the current of the fan motor run on while Q2 is off.
 
 ## Free pins
 
-The Nano pins D2, D3, D4, D5, D13, 3V3, REF, RST and VIN have no track. D13 is also the small LED on the Nano.
+The Nano pins D2, D4, D5, D6, D13, 3V3, REF, RST and VIN have no track. D13 is also the small LED on the Nano.
 
 ## For the factory
 

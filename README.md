@@ -30078,7 +30078,7 @@ Before you order, print [print_check_1to1.pdf](PCB/print_check_1to1.pdf) at 100 
 | 1 | Arduino Nano |
 | 1 | QTR-8A line sensor |
 | 1 | TB6612FNG motor driver module |
-| 2 | MP2315 DC-DC step-down module: one makes 5 V for the electronics, one makes 3 V for the fan |
+| 1 | MP2315 DC-DC step-down module, set to 5 V. It feeds the electronics and the fan |
 | 1 | Bluetooth module for 3.3 to 5 V, with the pins VCC, GND, TXD, RXD |
 | 2 | Pololu 30:1 Micro Metal Gearmotor HP 6V, with bracket |
 | 1 | Coreless motor 1020, 3 V, 1 mm shaft, for the fan |
@@ -30099,7 +30099,7 @@ All parts have legs, so you can solder them by hand.
 | Q2 IRLZ44N | 1 | IRLZ44N, TO-220 | metal back to the double line | [C38774](https://www.lcsc.com/product-detail/C38774.html) |
 | NANO | 2 | Socket strip, 15 pins | Nano: USB to the side marked USB | |
 | DRIVER | 2 | Socket strip, 8 pins | driver: pin PWMA to the square pad | |
-| All other plugs | 1 | Pin strip, 40 pins, 2.54 mm | break it into 11 + 4 + 4 + 4 + 3 + 3 + 2 + 2 + 2 + 2 | |
+| All other plugs | 1 | Pin strip, 40 pins, 2.54 mm | break it into 11 + 4 + 4 + 3 + 3 + 2 + 2 + 2 + 2 | |
 
 If a module has pins, solder a socket strip in its place.
 
@@ -30119,18 +30119,20 @@ Start with the low parts, then every part lies flat while you solder it.
 
 ## First power-on
 
-Do this once with a multimeter. Leave everything unplugged at first: Nano, driver, sensors, Bluetooth, both DC-DC modules, motors and fan.
+Do this once with a multimeter. Leave everything unplugged at first: Nano, driver, sensors, Bluetooth, DC-DC module, motors and fan.
 
 1. Without the battery, look for shorts with the multimeter: between **+** and **-** of the BATTERY plug, and on the plug DC-DC 5V between **VM** and **GND** and between **VCC** and **GND**. There must be no short. The board has no fuse, so do not skip this step.
 2. Put the switch on **OFF** and plug in the battery: plus to the big **+**, minus to the big **-**. VM must show 0 V.
 3. Switch **ON** (slider to the left). VM must show the battery voltage, 7.4 to 8.4 V.
-4. Switch OFF, put a DC-DC module on **DC-DC 5V**, switch ON. Measure between VCC and GND and turn the small screw on the module until you read **5.0 V**.
-5. Switch OFF, put the other module on **DC-DC 3V**, switch ON. Measure between **+** of the FAN plug and GND and turn its screw until you read **3.0 V**.
-6. Switch OFF. Now plug in the Nano, the driver and everything else.
+4. Switch OFF, put the DC-DC module on **DC-DC 5V**, switch ON. Measure between VCC and GND and turn the small screw on the module until you read **5.0 V**.
+5. Switch OFF. Plug in the Nano, the driver and everything else, but **not the fan**. Now [upload the code](#upload-the-code).
+6. Switch OFF and plug in the fan. Hold the robot up, because the wheels start by themselves after 4 seconds. Switch ON and send `1`. The fan speeds up in about 1.5 seconds. Measure between **+** and **-** of the FAN plug while it runs: it must be about **3 V**.
 
-**Never plug in the Nano or the fan before both modules are set.** A new module can give much more voltage.
+**Never plug in the Nano before the module is set to 5.0 V.** A new module can give much more voltage.
 
-**Look at + and - every time you plug in the battery.** The board has no fuse and no protection against a battery that is plugged in the wrong way round. A mistake can destroy the motor driver and both DC-DC modules, and a short can set the battery on fire.
+**Never plug in the fan before this code is on the Nano.** The fan motor is for 3 V, but it runs from the 5 V module. Only the code keeps it at about 3 V.
+
+**Look at + and - every time you plug in the battery.** The board has no fuse and no protection against a battery that is plugged in the wrong way round. A mistake can destroy the motor driver and the DC-DC module, and a short can set the battery on fire.
 
 ## 3D printed parts
 
@@ -30183,6 +30185,8 @@ The fan pulls the air out from under the robot and presses it onto the track. Fo
 
 If the fan blows the wrong way, turn its plug round.
 
+The fan has no DC-DC module of its own. The code switches it on and off 62,500 times a second, so that the 3 V motor gets about 3 V out of 5 V. Do not raise `FAN_MAX` in the code.
+
 ## Upload the code
 
 1. Install the [Arduino IDE](https://www.arduino.cc/en/software).
@@ -30198,7 +30202,7 @@ The robot follows a **white line on a black track**.
 1. Put the line sensor over the line and switch the robot ON.
 2. The LED on the Nano is on for 4 seconds. In that time, move the sensor left and right over the line, so that every sensor sees white and black.
 3. When the LED goes off, the robot **drives off by itself**. Send `r` to stop it.
-4. The fan is always off after you switch the robot on. Send `1` to start it.
+4. The fan is always off after you switch the robot on. Send `1` to start it. The battery must be ON for this, USB alone is too weak for the fan.
 
 If a motor turns the wrong way, turn its plug round.
 

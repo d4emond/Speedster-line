@@ -23,7 +23,7 @@ const unsigned long PID_PERIOD = 2000;       //PID бодох хугацааны
 const unsigned long PRINT_PERIOD = 50;       //'x' командын дараа алдааг хэвлэх хугацааны зай (мс)
 const unsigned long CALIBRATION_TIME = 4000; //Мэдрүүр тохируулах хугацаа (мс)
 const float I_MAX = 40;                      //I гишүүний хамгийн их нөлөө (PWM)
-const unsigned long FAN_STEP = 2;           //Сэнсний хурдыг нэг алхам нэмэх хугацаа (мс). 2 мс = 0-ээс 255 хүртэл ~0.5 секунд.
+const unsigned long FAN_STEP = 6;           //Сэнсний хурдыг нэг алхам нэмэх хугацаа (мс). 6 мс = 0-ээс 255 хүртэл ~1.5 секунд.
 const float D_FILTER = 0.3;                  //D гишүүний шүүлтүүр (0...1). Бага байх тусам чичиргээг илүү дарна, 1 бол шүүлтүүргүй.
 
 int baseSpeed = 90; //суурь хурд
@@ -46,8 +46,10 @@ bool serialEnable = false;
 #define BIN2 8
 int zuunHurd, baruunHurd;
 
-//Сэнсний хөл. Хавтангийн FAN гаралтыг удирдана, 255 = сэнсний модулийн бүрэн хүчдэл (3 В).
-#define FAN 6
+//Сэнсний хөл. Хавтангийн FAN гаралтыг удирдана.
+#define FAN 3
+//Сэнс 5 В-оос тэжээгддэг боловч мотор нь 3 В-ынх. ШИМ-ийн 255-аас 160 нь ~3 В болно. Үүнээс ихэсгэвэл сэнсний мотор шатна!
+const int FAN_MAX = 160;
 int fanSpeed = 0;   //Сонгосон хурд (0...255). Асаах үед 0 тул сэнс өөрөө эргэхгүй.
 int fanPwm = 0;     //Яг одоо гарч байгаа утга
 bool fanOn = false;
@@ -77,6 +79,9 @@ void setup() { // setup функц нь ресет хийгдэх бүрд нэ�
   //Сэнсийг хамгийн түрүүнд унтраана
   digitalWrite(FAN, LOW);
   pinMode(FAN, OUTPUT);
+  //D3 хөлний ШИМ-ийг 62.5 кГц болгоно (Timer2). Удаан ШИМ дээр сэнсний мотор хэт халдаг.
+  TCCR2A = _BV(WGM21) | _BV(WGM20);
+  TCCR2B = _BV(CS20);
 
   Serial.begin(9600); //Сериалыг идэвхжүүлэн мэдээлэл дамжуулах хурдыг 9600bps тохируулав.
   pinMode(LED_BUILTIN, OUTPUT);
@@ -259,7 +264,7 @@ void updateFan() {
   int target = fanOn ? fanSpeed : 0;
   if (fanPwm == target) return;
   fanPwm = (fanPwm < target) ? fanPwm + 1 : target;
-  analogWrite(FAN, fanPwm);
+  analogWrite(FAN, (int)((long)fanPwm * FAN_MAX / 255)); //255 = бүрэн хурд (~3 В)
 }
 
 void Motor(int zuun, int baruun) {
