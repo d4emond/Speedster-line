@@ -30148,9 +30148,9 @@ Do this once with a multimeter. Leave everything unplugged at first: Nano, drive
 | [impeller_base_1.stl](3D_files/parts/impeller_base_1.stl) | 53.8 × 53.8 × 14.2 | Fan holder, print it upside down |
 | [impeller_base_2.stl](3D_files/parts/impeller_base_2.stl) | Ø19.7 × 9.5 | Sleeve for the fan motor |
 | [suction_base.stl](3D_files/parts/suction_base.stl) | 44 × 50.5 × 2 | Suction plate under the board |
-| [sensor_arm.stl](3D_files/parts/sensor_arm.stl) | 98 × 7 × 3 | Sensor arm, only if you want printed arms: print two |
+| [sensor_arm.stl](3D_files/parts/sensor_arm.stl) | 98 × 7 × 3 | Sensor arm, only if you want printed arms or need a spare one |
 
-The fan holder and the suction plate need no supports. In the pictures the parts are dark red with gold details. To change a size, use the files in [3D_files/source](3D_files/source).
+The fan holder and the suction plate need no supports. In the pictures the parts are dark red with gold details. To change a size, open the STEP files in [3D_files/source](3D_files/source).
 
 ## Sensor arms
 
@@ -30165,10 +30165,10 @@ Both arms come with the main board, you only snap them off. You also need six M2
 3. Use the same hole on both arms. Each hole moves the sensor by 5 mm.
 
 <p align="center">
-  <img src="PCB/sensor_arm/sensor_arm.png" alt="Sizes of the sensor arm" width="90%">
+  <img src="images/sensor_arm_sizes.png" alt="Sizes of the sensor arm" width="90%">
 </p>
 
-To order spare arms, send [sensor_arm_gerber.zip](PCB/sensor_arm/sensor_arm_gerber.zip) with the same settings.
+If an arm breaks, print a new one: [sensor_arm.stl](3D_files/parts/sensor_arm.stl).
 
 ## Suction fan
 

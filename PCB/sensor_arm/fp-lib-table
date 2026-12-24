@@ -1,4 +1,0 @@
-(fp_lib_table
-  (version 7)
-  (lib (name "butterfly_and_fire")(type "KiCad")(uri "${KIPRJMOD}/../butterfly_and_fire.pretty")(options "")(descr "Parts of the Butterfly and Fire boards"))
-)
