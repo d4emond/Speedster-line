@@ -4,19 +4,21 @@ Main board, revision 4, two layers, 99.8 × 81.7 mm without the sensor arms. Lef
 
 | Name | Meaning |
 |---|---|
-| VM | Battery voltage after the switch, 7.4 to 8.4 V |
+| VM | Battery voltage after the switch and the fuse, 7.4 to 8.4 V |
 | VCC | 5 V |
 | 3V | 3 V, only for the fan |
 | GND | Minus of everything |
 
 ## Power
 
-The battery current goes through the ON / OFF switch, then the fuse F1, then Q1. After Q1 it is called VM. VM feeds the motor driver and both DC-DC modules. Q1 keeps the robot safe if the battery is plugged in the wrong way round.
+The battery current goes through the ON / OFF switch and then the fuse F1. After F1 it is called VM. VM feeds the motor driver and both DC-DC modules.
+
+**The board has no protection against a battery that is plugged in the wrong way round.** Look at the big + and - next to the plug every time.
 
 | Plug | Pin on the board | Connected to |
 |---|---|---|
-| **BATTERY** | + 7.4V (square pad) | ON / OFF switch |
-| | - GND | GND |
+| **BATTERY** | **+** 7.4V (square pad) | ON / OFF switch |
+| | **-** GND | GND |
 | **DC-DC 5V** | square pad, no name | nothing. This is the pin EN of the module |
 | | VM | IN+ of the module |
 | | GND | GND of the module |
@@ -96,8 +98,7 @@ Pin 1 is the square pad. F1 and R3 have only round pads, they fit either way rou
 | Part | Pin 1 | Pin 2 | Pin 3 |
 |---|---|---|---|
 | SW1, ON / OFF switch | battery + | F1 | nothing |
-| F1, resettable fuse 2.5 A | SW1 | Q1 | |
-| Q1, IRF4905 | GND | F1 | VM |
+| F1, resettable fuse 2.5 A | SW1 | VM | |
 | C1, 470 µF 16 V | + to VM | - to GND | |
 | Q2, IRLZ44N | Nano D6 | FAN - | GND |
 | R3, 10 kΩ | Nano D6 | GND | |

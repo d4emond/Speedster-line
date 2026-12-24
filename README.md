@@ -30097,7 +30097,6 @@ All parts have legs, so you can solder them by hand.
 | ON / OFF | 1 | Slide switch SS-12D10, pins 4.7 mm apart | either way | [C319012](https://www.lcsc.com/product-detail/C319012.html) |
 | F1 2.5A | 1 | Resettable fuse 30 V, 2.5 A (JK30-250) | either way | [C369105](https://www.lcsc.com/product-detail/C369105.html) |
 | C1 470u 16V | 1 | Capacitor 470 µF, 16 V, 8 mm wide | long leg to the + | [C432444](https://www.lcsc.com/product-detail/C432444.html) |
-| Q1 IRF4905 | 1 | IRF4905, TO-220 | metal back to the double line | [C2564](https://www.lcsc.com/product-detail/C2564.html) |
 | Q2 IRLZ44N | 1 | IRLZ44N, TO-220 | metal back to the double line | [C38774](https://www.lcsc.com/product-detail/C38774.html) |
 | NANO | 2 | Socket strip, 15 pins | Nano: USB to the side marked USB | |
 | DRIVER | 2 | Socket strip, 8 pins | driver: pin PWMA to the square pad | |
@@ -30114,9 +30113,9 @@ Start with the low parts, then every part lies flat while you solder it.
 1. **R3 and D1.** Push them flat onto the board and cut the legs after soldering.
 2. **Sockets** for the Nano and the driver, then all **plugs**.
 3. **Switch**, **F1** and **C1**.
-4. **Q1 and Q2** last. They look the same, so read the name on the part: **IRF4905** goes next to the battery switch, **IRLZ44N** goes next to the fan plug.
+4. **Q2** (IRLZ44N) last, with its metal back to the double line.
 
-- The metal backs of Q1 and Q2 carry current. They must not touch each other or any other metal.
+- The metal back of Q2 carries current. It must not touch any other metal.
 - GND pads take longer to get hot. Hold the iron on them for a few seconds more.
 
 ## First power-on
@@ -30124,13 +30123,15 @@ Start with the low parts, then every part lies flat while you solder it.
 Do this once with a multimeter. Leave everything unplugged at first: Nano, driver, sensors, Bluetooth, both DC-DC modules, motors and fan.
 
 1. Without the battery, measure between **VM** and **GND**, and between **VCC** and **GND**, on the plug DC-DC 5V. There must be no short.
-2. Put the switch on **OFF** and plug in the battery, plus to **+ 7.4V**. VM must show 0 V.
+2. Put the switch on **OFF** and plug in the battery: plus to the big **+**, minus to the big **-**. VM must show 0 V.
 3. Switch **ON** (slider to the left). VM must show the battery voltage, 7.4 to 8.4 V.
 4. Switch OFF, put a DC-DC module on **DC-DC 5V**, switch ON. Measure between VCC and GND and turn the small screw on the module until you read **5.0 V**.
 5. Switch OFF, put the other module on **DC-DC 3V**, switch ON. Measure between **+** of the FAN plug and GND and turn its screw until you read **3.0 V**.
 6. Switch OFF. Now plug in the Nano, the driver and everything else.
 
 **Never plug in the Nano or the fan before both modules are set.** A new module can give much more voltage.
+
+**Look at + and - every time you plug in the battery.** The board has no protection against a battery that is plugged in the wrong way round. It can destroy the motor driver and both DC-DC modules.
 
 ## 3D printed parts
 
