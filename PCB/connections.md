@@ -4,16 +4,16 @@ Main board, revision 4, two layers, 99.8 × 81.7 mm without the sensor arms. Lef
 
 | Name | Meaning |
 |---|---|
-| VM | Battery voltage after the switch and the fuse, 7.4 to 8.4 V |
+| VM | Battery voltage after the switch, 7.4 to 8.4 V |
 | VCC | 5 V |
 | 3V | 3 V, only for the fan |
 | GND | Minus of everything |
 
 ## Power
 
-The battery current goes through the ON / OFF switch and then the fuse F1. After F1 it is called VM. VM feeds the motor driver and both DC-DC modules.
+The battery current goes through the ON / OFF switch. After the switch it is called VM. VM feeds the motor driver and both DC-DC modules.
 
-**The board has no protection against a battery that is plugged in the wrong way round.** Look at the big + and - next to the plug every time.
+**The board has no fuse and no protection against a battery that is plugged in the wrong way round.** Look at the big + and - next to the plug every time.
 
 | Plug | Pin on the board | Connected to |
 |---|---|---|
@@ -93,12 +93,11 @@ TX1 goes straight to the module and is a 5 V signal, so the module must accept 5
 
 ## Small parts
 
-Pin 1 is the square pad. F1 and R3 have only round pads, they fit either way round.
+Pin 1 is the square pad. R3 has only round pads, it fits either way round.
 
 | Part | Pin 1 | Pin 2 | Pin 3 |
 |---|---|---|---|
-| SW1, ON / OFF switch | battery + | F1 | nothing |
-| F1, resettable fuse 2.5 A | SW1 | VM | |
+| SW1, ON / OFF switch | battery + | VM | nothing |
 | C1, 470 µF 16 V | + to VM | - to GND | |
 | Q2, IRLZ44N | Nano D6 | FAN - | GND |
 | R3, 10 kΩ | Nano D6 | GND | |
