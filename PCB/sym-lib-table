@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "butterfly_and_fire")(type "KiCad")(uri "${KIPRJMOD}/butterfly_and_fire.kicad_sym")(options "")(descr "Parts of the butterfly_and_fire board"))
+)
