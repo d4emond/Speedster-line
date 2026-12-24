@@ -30055,12 +30055,12 @@ Send [butterfly_and_fire_gerber.zip](PCB/butterfly_and_fire_gerber.zip) to the f
 | Setting | Value |
 |---|---|
 | Layers | 2 |
-| Size | 99.8 × 86.4 mm |
+| Size | 99.8 × 104.4 mm, with both sensor arms |
 | Thickness | 1.6 mm |
 | Colour | black, white print |
 | Finish | HASL, normal or lead-free, both are fine |
 
-The two [sensor arms](#sensor-arms) are a second small board. Send [sensor_arm_gerber.zip](PCB/sensor_arm/sensor_arm_gerber.zip) with the same settings. One robot needs two arms.
+You need only this one zip. It holds the main board and both [sensor arms](#sensor-arms), joined by small bridges that you snap off later. If the factory asks, it is one finished panel with three pieces ("panel by customer").
 
 Before you order, print [print_check_1to1.pdf](PCB/print_check_1to1.pdf) at 100 % and lay your parts on it.
 
@@ -30109,6 +30109,8 @@ If a module has pins, solder a socket strip in its place.
 
 ## Soldering
 
+**First snap off the two sensor arms**, the outer one first. Bend the arm up and down until its two bridges break, or cut the bridges with side cutters. Then smooth the edges with a file.
+
 Start with the low parts, then every part lies flat while you solder it.
 
 1. **R1, R2, R3 and D1.** Push them flat onto the board and cut the legs after soldering.
@@ -30146,7 +30148,7 @@ Do this once with a multimeter. Leave everything unplugged at first: Nano, drive
 | [impeller_base_1.stl](3D_files/parts/impeller_base_1.stl) | 53.8 × 53.8 × 14.2 | Fan holder, print it upside down |
 | [impeller_base_2.stl](3D_files/parts/impeller_base_2.stl) | Ø19.7 × 9.5 | Sleeve for the fan motor |
 | [suction_base.stl](3D_files/parts/suction_base.stl) | 44 × 50.5 × 2 | Suction plate under the board |
-| [sensor_arm.stl](3D_files/parts/sensor_arm.stl) | 98 × 7 × 3 | Sensor arm, print two if you do not order the board version |
+| [sensor_arm.stl](3D_files/parts/sensor_arm.stl) | 98 × 7 × 3 | Sensor arm, only if you want printed arms: print two |
 
 The fan holder and the suction plate need no supports. In the pictures the parts are dark red with gold details. To change a size, use the files in [3D_files/source](3D_files/source).
 
@@ -30156,7 +30158,7 @@ The fan holder and the suction plate need no supports. In the pictures the parts
   <img src="images/sensor_arms.png" alt="The two sensor arms between the main board and the line sensor" width="80%">
 </p>
 
-You need two arms, six M2 screws and six M2 nuts. The screws are 6 mm long for the arms made as a board and 8 mm for the printed ones.
+Both arms come with the main board, you only snap them off. You also need six M2 screws and six M2 nuts. The screws are 6 mm long for these arms and 8 mm for printed ones.
 
 1. Lay the arms on the main board, with the ten holes to the front, and hold each one with two screws.
 2. Screw the QTR-8A under the arms, with the sensors down. The usual place is the second hole from the front.
@@ -30165,6 +30167,8 @@ You need two arms, six M2 screws and six M2 nuts. The screws are 6 mm long for t
 <p align="center">
   <img src="PCB/sensor_arm/sensor_arm.png" alt="Sizes of the sensor arm" width="90%">
 </p>
+
+To order spare arms, send [sensor_arm_gerber.zip](PCB/sensor_arm/sensor_arm_gerber.zip) with the same settings.
 
 ## Suction fan
 
