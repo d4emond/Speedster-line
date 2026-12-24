@@ -85,13 +85,13 @@ The two side sensors are optional. Use sensors with a digital output for 5 V.
 | VCC (square pad) | VCC | VCC |
 | GND | GND | GND |
 | RX | TXD | Nano RX0 (D0) |
-| TX | RXD | Nano TX1 (D1), through R1 and R2 |
+| TX | RXD | Nano TX1 (D1) |
 
-R1 and R2 turn the 5 V signal of the Nano into 3.3 V, which is right for the module. USB uses the same two Nano pins, so **unplug the Bluetooth module when you upload the sketch**.
+TX1 goes straight to the module and is a 5 V signal, so the module must accept 5 V on RXD. USB uses the same two Nano pins, so **unplug the Bluetooth module when you upload the sketch**.
 
 ## Small parts
 
-Pin 1 is the square pad. F1 and the three resistors have only round pads, they fit either way round.
+Pin 1 is the square pad. F1 and R3 have only round pads, they fit either way round.
 
 | Part | Pin 1 | Pin 2 | Pin 3 |
 |---|---|---|---|
@@ -102,8 +102,6 @@ Pin 1 is the square pad. F1 and the three resistors have only round pads, they f
 | Q2, IRLZ44N | Nano D6 | FAN - | GND |
 | R3, 10 kΩ | Nano D6 | GND | |
 | D1, 1N5819 | ring side to 3V | FAN - | |
-| R1, 1 kΩ | Nano TX1 (D1) | BL plug TX | |
-| R2, 2 kΩ | BL plug TX | GND | |
 
 R3 keeps the fan off while the Nano starts. D1 protects Q2 from the fan motor.
 

@@ -30079,7 +30079,7 @@ Before you order, print [print_check_1to1.pdf](PCB/print_check_1to1.pdf) at 100 
 | 1 | QTR-8A line sensor |
 | 1 | TB6612FNG motor driver module |
 | 2 | MP2315 DC-DC step-down module: one makes 5 V for the electronics, one makes 3 V for the fan |
-| 1 | Bluetooth module with the pins VCC, GND, TXD, RXD |
+| 1 | Bluetooth module for 3.3 to 5 V, with the pins VCC, GND, TXD, RXD |
 | 2 | Pololu 30:1 Micro Metal Gearmotor HP 6V, with bracket |
 | 1 | Coreless motor 1020, 3 V, 1 mm shaft, for the fan |
 | 1 | Tattu LiPo battery, 2S, 7.4 V, 4.44 Wh (600 mAh) |
@@ -30092,8 +30092,6 @@ All parts have legs, so you can solder them by hand.
 
 | On the board | How many | Part | Which way round | LCSC |
 |---|:---:|---|---|---|
-| R1 1k | 1 | Resistor 1 kΩ, 1/4 W | either way | |
-| R2 2k | 1 | Resistor 2 kΩ, 1/4 W | either way | |
 | R3 10k | 1 | Resistor 10 kΩ, 1/4 W | either way | |
 | D1 1N5819 | 1 | Diode 1N5819, DO-41 | ring on the diode to the thick white line | [C2474](https://www.lcsc.com/product-detail/C2474.html) |
 | ON / OFF | 1 | Slide switch SS-12D10, pins 4.7 mm apart | either way | [C319012](https://www.lcsc.com/product-detail/C319012.html) |
@@ -30113,7 +30111,7 @@ If a module has pins, solder a socket strip in its place.
 
 Start with the low parts, then every part lies flat while you solder it.
 
-1. **R1, R2, R3 and D1.** Push them flat onto the board and cut the legs after soldering.
+1. **R3 and D1.** Push them flat onto the board and cut the legs after soldering.
 2. **Sockets** for the Nano and the driver, then all **plugs**.
 3. **Switch**, **F1** and **C1**.
 4. **Q1 and Q2** last. They look the same, so read the name on the part: **IRF4905** goes next to the battery switch, **IRLZ44N** goes next to the fan plug.
